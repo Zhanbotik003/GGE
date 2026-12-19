@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gory Gamble Enclave (G.G.E.)</title>
+<style>
+:root{--bg:#eef0f2;--card:#fff;--brd:#d0d5dd;--txt:#1d2125;--mut:#5a6470;--cyan:#18e0d0;--teal:#0b6e64;--red:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;font-size:15px}
+header{background:linear-gradient(180deg,#101316,#1c2227);color:#fff;border-bottom:3px solid var(--teal)}
+.h-top{max-width:1100px;margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;cursor:pointer}
+.logo{width:58px;height:58px;background:rgba(255,255,255,.03);border:1px solid rgba(24,224,208,.3);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.b-txt h1{font-size:22px;font-weight:800;color:#f8fafc}
+.b-txt h1 span{color:var(--cyan);font-size:16px}
+.slogan{margin-top:5px;font-family:monospace;font-size:11.5px;color:#94a3b8;background:rgba(0,0,0,.45);padding:4px 8px;border-left:2px solid var(--red)}
+.err{color:#f87171;font-weight:700}.st{color:#fbbf24}
+.s-box{display:flex;gap:6px}
+.s-box input{background:#0f1215;border:1px solid #334155;color:#fff;padding:7px 10px;border-radius:4px;width:200px;font-size:13px}
+.s-box button{background:var(--teal);color:#fff;border:none;padding:7px 12px;border-radius:4px;font-weight:600;cursor:pointer}
+nav{background:#22272c;border-top:1px solid rgba(255,255,255,.06)}
+.n-in{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;overflow-x:auto;gap:4px}
+.n-btn{background:none;border:none;color:#cbd5e1;padding:10px 14px;font-size:12.5px;font-weight:700;text-transform:uppercase;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.n-btn.active{color:var(--cyan);border-bottom-color:var(--cyan);background:rgba(24,224,208,.06)}
+.wrap{max-width:1100px;margin:18px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:5px;margin-bottom:18px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.c-hd{background:#f8fafc;border-bottom:1px solid var(--brd);padding:10px 15px;font-size:13.5px;font-weight:700;text-transform:uppercase;color:#1e293b;display:flex;justify-content:space-between;align-items:center}
+.lv{background:#fee2e2;color:#b91c1c;font-size:11px;padding:2px 6px;border-radius:3px;border:1px solid #fca5a5}
+.c-bd{padding:16px}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ev{border:1px solid #e2e8f0;border-left:4px solid var(--teal);background:#f8fafc;padding:11px 13px;border-radius:4px;cursor:pointer}
+.ev-d{font-size:11px;font-family:monospace;color:var(--mut)}
+.ev-t{font-weight:700;font-size:14.5px;margin:3px 0}
+.ev-p{font-size:12.5px;color:#475569}
+.split{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+.ab p{margin-bottom:11px}
+.warn{margin-top:12px;padding:10px;background:#fef2f2;border:1px solid #fecaca;border-left:4px solid var(--red);color:#7f1d1d;font-size:12.5px;font-family:monospace}
+.tiles{display:flex;flex-direction:column;gap:11px}
+.tile{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--brd);border-radius:5px;padding:14px;text-align:left;cursor:pointer}
+.tile:hover{border-color:var(--teal);background:#f0fdfa}
+.t-ic{width:40px;height:40px;background:#16191c;color:var(--cyan);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
+.t-in h3{font-size:15px;margin-bottom:2px}
+.t-in p{font-size:12px;color:var(--mut)}
+.bdg{display:inline-block;padding:3px 8px;border-radius:3px;font-size:11px;font-weight:700;text-transform:uppercase;color:#fff}
+.Equable{background:#16a34a}.Latent{background:#d97706}.Hostile{background:#dc2626}.Axiom{background:#7c3aed}.Vanguard{background:#0891b2}
+.cl-box{border:1px solid #e2e8f0;border-radius:4px;padding:13px;margin-bottom:11px;background:#f8fafc}
+.cl-box h4{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.f-btn{background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 10px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer}
+.f-btn.active{background:#16191c;color:var(--cyan);border-color:#16191c}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px;border-bottom:1px solid #e2e8f0;text-align:left}
+th{background:#f8fafc;font-size:11.5px;text-transform:uppercase;color:var(--mut)}
+tr.row{cursor:pointer}
+tr.row:hover{background:#f0fdfa}
+.rid{font-family:monospace;font-weight:700;font-size:14px;white-space:nowrap}
+.d-hd{background:#16191c;color:#fff;padding:16px;border-bottom:3px solid var(--teal);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.d-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:#f8fafc;padding:12px 16px;border-bottom:1px solid var(--brd);font-size:13px}
+.d-meta b{display:block;font-size:10.5px;text-transform:uppercase;color:var(--mut)}
+.d-bd{padding:18px}
+.d-sec{margin-bottom:16px}
+.d-sec h4{font-size:13.5px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin-bottom:8px}
+.d-sec p,.d-sec li{margin-bottom:6px}
+.d-sec ul{margin-left:18px}
+.bk{background:#334155;color:#fff;border:none;padding:6px 12px;border-radius:4px;font-size:12.5px;font-weight:600;cursor:pointer}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:4px;font-family:inherit;font-size:14px}
+.fg textarea{min-height:85px}
+.sub{background:#16191c;color:var(--cyan);border:1px solid var(--teal);padding:10px 18px;border-radius:4px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.note{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;padding:10px;font-size:12.5px;color:#78350f;margin-bottom:14px}
+.al{display:none;margin-top:14px;padding:12px;border-radius:4px;font-family:monospace;font-size:13px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46}
+.view{display:none}.view.active{display:block}
+footer{max-width:1100px;margin:25px auto;padding:14px;border-top:1px solid #cbd5e1;text-align:center;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+<div class="h-top">
+<div class="brand" onclick="go('home')">
+<div class="logo">
+<svg width="42" height="42" viewBox="0 0 100 100" fill="none">
+<path d="M36 10V90" stroke="#0c5c52" stroke-width="10" stroke-linecap="round"/>
+<path d="M36 33L68 50L36 67" stroke="#0c5c52" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 16C44 20 44 28 30 34C45 40 74 44 72 52C68 60 46 58 31 66C44 72 44 80 30 86" stroke="#18e0d0" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="b-txt">
+<h1>Gory Gamble Enclave <span>(G.G.E.)</span></h1>
+<div class="slogan">Witnessed an anomaly? Report to: <span class="err">sec-intake#00@gge-sector[ERR_404].gov.mil</span> — <span class="st">[STATUS: CLASSIFIED // TRACE BLOCKED]</span></div>
+</div>
+</div>
+<div class="s-box">
+<input type="text" id="q" placeholder="Search RICK-#..." onkeyup="if(event.key==='Enter')find()">
+<button onclick="find()">Search</button>
+</div>
+</div>
+<nav><div class="n-in">
+<button class="n-btn active" id="n-home" onclick="go('home')">Main Portal</button>
+<button class="n-btn" id="n-archive" onclick="go('archive')">RICK Archive</button>
+<button class="n-btn" id="n-classes" onclick="go('classes')">Risk Classes</button>
+<button class="n-btn" id="n-submit" onclick="go('submit')">Submit Anomaly</button>
+</div></nav>
+</header>
+
+<div class="wrap">
+<div id="v-home" class="view active">
+<div class="card">
+<div class="c-hd"><span>Current Events &amp; Containment Logs</span><span class="lv">CLEARANCE LEVEL 4</span></div>
+<div class="c-bd"><div class="ev-grid">
+<div class="ev" onclick="openDoc('RICK-002')"><div class="ev-d">LOG // CASCADE RANGE SECTOR</div><div class="ev-t">RICK — 002 Containment Confirmed</div><div class="ev-p">Hostile paleo-humanoid secured in 3-ton reinforced steel cage with direct assistance from RICK — 001.</div></div>
+<div class="ev" onclick="openDoc('RICK-001')"><div class="ev-d">PROTOCOL V-01 // SIBERIAN TAIGA</div><div class="ev-t">RICK — 001 Vanguard Accord Active</div><div class="ev-p">First documented anomaly continues field tracking and spatial distortion diagnostics for Enclave teams.</div></div>
+<div class="ev" onclick="go('submit')"><div class="ev-d">ARCHIVE EXPANSION // INTAKE</div><div class="ev-t">Field Submission Portal Online</div><div class="ev-p">Researchers may submit newly drafted RICK dossiers for Executive Command review and approval.</div></div>
+</div></div>
+</div>
+
+<div class="split">
+<div class="card">
+<div class="c-hd"><span>About the Project — Gory Gamble Enclave</span></div>
+<div class="c-bd ab">
+<p><strong>Gory Gamble Enclave (G.G.E.)</strong> is a clandestine autonomous institution specializing in the detection, apprehension, documentation, and containment of anomalous entities and phenomena that pose a threat to humanity and baseline reality.</p>
+<p>The geographic locations of Enclave sectors, funding sources, and the identities of its executive leadership are strictly classified. Every registered entity, artifact, and phenomenon in the database is assigned a standardized identification code formatted as <strong>RICK — [number]</strong>, accompanied by a designated risk class and containment protocol.</p>
+<p>This portal serves as the official archive of G.G.E. Access to records is restricted exclusively to authorized personnel with the appropriate security clearance. Unauthorized duplication or distribution of these files is prosecuted under internal Enclave protocol.</p>
+<div class="warn">WARNING: All field reports and anomaly drafts submitted to the Enclave undergo mandatory moderation by High Command before public archival indexing.</div>
+</div></div>
+
+<div class="tiles">
+<button class="tile" onclick="go('classes')"><div class="t-ic">!</div><div class="t-in"><h3>Where to Start: Risk Classes</h3><p>Study the 5 G.G.E. classifications: Equable, Latent, Hostile, Axiom, Vanguard.</p></div></button>
+<button class="tile" onclick="go('archive')"><div class="t-ic">#</div><div class="t-in"><h3>RICK Anomaly Catalog</h3><p>Browse verified files (RICK — 001, RICK — 002) and containment logs.</p></div></button>
+<button class="tile" onclick="go('submit')"><div class="t-ic">+</div><div class="t-in"><h3>Submit New RICK Draft</h3><p>Propose a new entity for the G.G.E. archive (subject to Command approval).</p></div></button>
+</div>
+</div></div>
+
+<div id="v-archive" class="view">
+<div class="card">
+<div class="c-hd"><span>Verified Anomaly Database</span><span id="cnt" style="font-size:12px;color:#64748b">2 Records</span></div>
+<div class="c-bd">
+<div class="flt">
+<button class="f-btn active" onclick="flt('ALL',this)">All</button>
+<button class="f-btn" onclick="flt('Vanguard',this)">Vanguard</button>
+<button class="f-btn" onclick="flt('Hostile',this)">Hostile</button>
+<button class="f-btn" onclick="flt('Latent',this)">Latent</button>
+<button class="f-btn" onclick="flt('Equable',this)">Equable</button>
+<button class="f-btn" onclick="flt('Axiom',this)">Axiom</button>
+</div>
+<table><thead><tr><th>Code</th><th>Profile</th><th>Class</th><th>Sector</th></tr></thead><tbody id="tb"></tbody></table>
+</div></div></div>
+
+<div id="v-dossier" class="view">
+<div class="card">
+<div class="d-hd"><div><div style="font-size:11px;font-family:monospace;color:#18e0d0">OFFICIAL ENCLAVE FILE</div><h2 id="dt" style="font-size:20px"></h2></div><div style="display:flex;align-items:center;gap:10px"><span id="db" class="bdg"></span><button class="bk" onclick="go('archive')">&larr; Archive</button></div></div>
+<div class="d-meta" id="dm"></div>
+<div class="d-bd" id="dbd"></div>
+</div></div>
+
+<div id="v-classes" class="view">
+<div class="card">
+<div class="c-hd"><span>Official G.G.E. Risk Classification System</span></div>
+<div class="c-bd">
+<div class="cl-box"><h4><span class="bdg Equable">Equable</span> Class 1 — Equable</h4><p>Stable, predictable, and non-aggressive anomalies. Standard containment poses minimal risk.</p></div>
+<div class="cl-box"><h4><span class="bdg Latent">Latent</span> Class 2 — Latent</h4><p>Lethal danger is constantly present within the entity, remaining dormant until a specific trigger (rule violation or improper behavior) is activated.</p></div>
+<div class="cl-box"><h4><span class="bdg Hostile">Hostile</span> Class 3 — Hostile</h4><p>Highly aggressive entities displaying unconditional hostility toward their surroundings and attacking any target on sight.</p></div>
+<div class="cl-box"><h4><span class="bdg Axiom">Axiom</span> Class 4 — Axiom</h4><p>Entities that cannot be combated and must be accepted as fundamental constants of reality. Their internal nature, motives, and origins remain entirely unknown.</p></div>
+<div class="cl-box"><h4><span class="bdg Vanguard">Vanguard</span> Class 5 — Vanguard</h4><p>Highly intelligent entities that assist researchers in classifying other anomalies, translating their "language," and assessing threat levels. Sentient anomaly-hunters deployed on the front lines during containment operations.</p></div>
+</div></div></div>
+
+<div id="v-submit" class="view">
+<div class="card">
+<div class="c-hd"><span>Submit New Anomaly (Pre-Moderation Queue)</span></div>
+<div class="c-bd">
+<div class="note"><strong>MODERATION PROTOCOL:</strong> Submitted anomalies are transmitted directly to the Enclave Administrator for review and clearance approval before appearing in the public archive.</div>
+<form id="af" onsubmit="send(event)">
+<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+<input type="hidden" name="subject" value="New G.G.E. Anomaly Submission">
+<div class="fg"><label>Proposed Designation / Title *</label><input type="text" name="title" id="stitle" required placeholder="e.g., RICK — 003"></div>
+<div class="fg"><label>Risk Class *</label><select name="risk_class" id="sclass"><option value="Equable">Equable</option><option value="Latent">Latent</option><option value="Hostile">Hostile</option><option value="Axiom">Axiom</option><option value="Vanguard">Vanguard</option></select></div>
+<div class="fg"><label>Physical Profile &amp; Discovery *</label><textarea name="profile" id="sprofile" required placeholder="Height, appearance, origin sector..."></textarea></div>
+<div class="fg"><label>Anomalous Traits &amp; Containment *</label><textarea name="traits" id="straits" required placeholder="Abilities, triggers, containment..."></textarea></div>
+<div class="fg"><label>Researcher Alias *</label><input type="text" name="author" id="sauth" required placeholder="Your nickname"></div>
+<button type="submit" class="sub" id="sbtn">Transmit Dossier for Approval</button>
+</form>
+<div id="al" class="al"></div>
+</div></div></div>
+</div>
+
+<footer><strong>GORY GAMBLE ENCLAVE (G.G.E.)</strong> &bull; Classified Anomaly Archive</footer>
+
+<script>
+const db=[
+{id:"RICK — 001",slug:"RICK-001",name:"The Taiga Vanguard",cls:"Vanguard",sec:"Siberian Taiga",dim:"339 cm",stat:"Active Ally / Protocol V-01",sum:"339 cm aubergine-skinned humanoid covered in primate-like fur. First anomaly documented by G.G.E.",secs:[
+{h:"Physical Profile",c:"<p>Humanoid entity measuring <strong>339 cm</strong> in height. Epidermis exhibits a deep aubergine (dark eggplant) pigmentation, covered in dense, coarse primate-like fur.</p>"},
+{h:"Discovery & First Contact",c:"<p><strong>RICK — 001</strong> represents the first confirmed anomalous entity documented by Gory Gamble Enclave. In October 1998, an Enclave scientific expedition entered an uncharted sector of the Siberian taiga to investigate severe localized electromagnetic and spatial distortions. After navigation equipment failed, RICK — 001 approached the camp peacefully, guiding stranded researchers out of the distortion zone before observing their analytical instruments.</p>"},
+{h:"Terms of Cooperation (Protocol V-01)",c:"<p>Cognitive testing confirmed advanced human-level intelligence and an innate sensory sensitivity to spatial anomalies, which cause the entity physical discomfort when uncontained. RICK — 001 voluntarily entered a formal accord with G.G.E.: the Enclave provides specialized housing and medical support; in return, RICK — 001 assists researchers in locating, analyzing, and neutralizing anomalous phenomena—establishing the <strong>Vanguard</strong> classification.</p>"}
+]},
+{id:"RICK — 002",slug:"RICK-002",name:"The Cascade Stalker",cls:"Hostile",sec:"Cascade Range",dim:"180–190 cm (251 cm span)",stat:"Contained (3-Ton Steel Cage)",sum:"Pale, long-armed paleo-humanoid (est. 2,500–3,000 years old) capable of 120 km/h sprints and acoustic mimicry.",secs:[
+{h:"Physical Profile",c:"<p>Emaciated humanoid measuring <strong>180–190 cm</strong> in height, with pale skin and disproportionately elongated arms (span: <strong>251 cm</strong>). Radiocarbon analysis estimates its biological age at <strong>2,500–3,000 years</strong>.</p>"},
+{h:"Anomalous Capabilities",c:"<ul><li><strong>Extreme Kinetic Output:</strong> Overpowers apex predators (deer, elk, wolves, lone brown/grizzly bears) and sprints up to <strong>120 km/h</strong>.</li><li><strong>Acoustic Mimicry:</strong> Replicates distress calls of local fauna and fragmented human vocalizations from centuries past to lure prey.</li><li><strong>Cryptobiotic Dormancy:</strong> Lowers body temperature to match surroundings, becoming invisible to thermal imaging and resembling calcified wood.</li></ul>"},
+{h:"Discovery & Containment",c:"<p>Discovered during a joint G.G.E. expedition in the <strong>Cascade Range</strong> after <strong>RICK — 001</strong> detected localized spatial disturbance. Contained by baiting RICK — 002 with a live grizzly bear inside a canyon trap, where <strong>RICK — 001</strong> physically blocked the exit while operatives sealed the entity inside a <strong>3-ton reinforced steel cage</strong>.</p>"}
+]},{id:"RICK — 003",slug:"RICK-003",name:"The Bog Arbiter",cls:"Latent",sec:"Polesie Marshes",dim:"244 cm / 61 kg",stat:"Contained (Acoustic Cell 03)",sum:"244 cm emaciated humanoid with a single 9 cm central ocular organ. Attacks only when vocal deception is detected.",secs:[
+{h:"Physical Profile",c:"<p>Severely emaciated humanoid measuring <strong>244 cm</strong> in height and weighing only <strong>61 kg</strong>. Skin texture resembles waterlogged peat. Facial structure lacks nasal cavities and standard eye sockets, featuring a single hypertrophied ocular organ (diameter: <strong>9 cm</strong>) centered on the forehead and six-fingered hands.</p>"},
+{h:"Trigger & Behavioral Traits",c:"<ul><li><strong>Deception Trigger:</strong> RICK — 003 remains completely motionless and non-hostile unless a human within a 15-meter radius utters a deliberate falsehood.</li><li><strong>Vocal Extraction:</strong> Upon detecting micro-tremors in vocal cords and elevated heart rate associated with lying, the entity elongates its cervical vertebrae by up to 80 cm and surgically removes the subject's larynx.</li></ul>"},
+{h:"Discovery & Containment",c:"<p>Recovered in 2001 from an isolated peat bog in Polesie after local villagers vanished following land disputes. Contained inside an acoustically insulated chamber; all personnel entering the sector must communicate strictly via pre-verified written cards.</p>"}
+]},
+{id:"RICK — 004",slug:"RICK-004",name:"The Brass Bull of Ur",cls:"Hostile",sec:"Southern Iraq Sub-Strata",dim:"310 cm H / 480 cm L (6.4 t)",stat:"Contained (Cryo-Vault B)",sum:"6.4-ton biomechanical bull composed of oxidized copper, basalt, and calcified bone with an internal 1,100°C thermal core.",secs:[
+{h:"Physical Profile",c:"<p>Quadrupedal biomechanical construct measuring <strong>310 cm</strong> at the shoulder, <strong>480 cm</strong> in length, and weighing <strong>6.4 metric tons</strong>. Exterior plating consists of an unknown copper-basalt alloy fused directly to dense, oversized mammalian bone. Internal chest cavity sustains a flameless thermal reaction at <strong>1,100 °C</strong>.</p>"},
+{h:"Anomalous Capabilities",c:"<ul><li><strong>Infrasonic Bellow:</strong> Emits continuous 16 Hz acoustic waves causing acute disorientation, panic, and ruptured capillaries in nearby personnel.</li><li><strong>Thermal Charge:</strong> Charges targets at 65 km/h, superheating its horns to melt standard steel barriers on impact.</li></ul>"},
+{h:"Discovery & Containment",c:"<p>Unearthed beneath deep subterranean ruins in southern Iraq. Neutralized during containment via high-pressure liquid nitrogen deployment and secured inside a reinforced concrete cryo-vault.</p>"}
+]},
+{id:"RICK — 005",slug:"RICK-005",name:"The Silent Loom",cls:"Equable",sec:"Jutland Peat Sector",dim:"195 × 140 × 160 cm",stat:"Contained (Archive Wing A)",sum:"1,800-year-old petrified yew loom that autonomously weaves geographic coordinates of future disasters.",secs:[
+{h:"Physical Profile",c:"<p>An archaic wooden weaving loom constructed from petrified European yew, measuring <strong>195 cm × 140 cm × 160 cm</strong> and dated to approximately 200 CE. Its warp threads consist of braided human keratin and an unidentified silver-tinted protein fiber that never depletes.</p>"},
+{h:"Anomalous Properties",c:"<p>Completely passive and safe to approach. Every 72 hours, the shuttle operates without external power for 14 minutes, producing 10 cm of textile patterned with precise topographical maps and coordinates corresponding to major seismic events or anomalous outbreaks exactly 48 hours before they occur.</p>"},
+{h:"Containment Protocol",c:"<p>Housed in a climate-controlled room in Archive Wing A. Automated optical scanners photograph newly woven segments every 6 hours for Enclave early-warning analysis.</p>"}
+]},
+{id:"RICK — 006",slug:"RICK-006",name:"The Ash Lantern",cls:"Latent",sec:"Hokkaido Mining Sector",dim:"212 cm (1:1.6 tibia ratio)",stat:"Contained (Zero-Lux Chamber)",sum:"212 cm featureless ash-grey humanoid carrying a fused bone vessel. Incinerates any source of artificial light.",secs:[
+{h:"Physical Profile",c:"<p>Genderless humanoid measuring <strong>212 cm</strong> in height with smooth, featureless grey dermis resembling compressed volcanic ash. Lower limbs exhibit abnormal proportions (femur-to-tibia ratio of <strong>1:1.6</strong>). The right wrist is anatomically fused to a hollow bone lantern containing cold bioluminescent gas.</p>"},
+{h:"Trigger & Anomalous Effect",c:"<p>In total darkness, RICK — 006 stands docile and emits a faint blue glow. If exposed to any artificial light source (flashlights, camera flashes, LEDs), it crosses the room in under 0.4 seconds, instantly reducing both the light device and its holder into dry carbon ash.</p>"},
+{h:"Discovery & Containment",c:"<p>Captured in an abandoned coal mine in Hokkaido. Held in a pitch-black steel cell monitored exclusively via passive night-vision optics without infrared emitters.</p>"}
+]},
+{id:"RICK — 007",slug:"RICK-007",name:"The Salt Column",cls:"Axiom",sec:"Negev Desert Perimeter",dim:"415 cm height",stat:"Uncontained (Site-07 Exclusion Zone)",sum:"415 cm kneeling crystalline figure of irradiated sodium chloride. Immovable and impossible to sample.",secs:[
+{h:"Physical Profile",c:"<p>Monolithic crystalline formation shaped like a kneeling human figure measuring <strong>415 cm</strong> in height. Spectroscopic remote scans indicate a matrix of sodium chloride bound to an unknown heavy isotope.</p>"},
+{h:"Axiom Classification Rationale",c:"<p>RICK — 007 cannot be moved, chipped, or shielded. Any mechanical equipment brought within 50 meters undergoes catastrophic salt corrosion within seconds, while personnel attempting physical extraction suffer rapid localized tissue crystallization. Classified as <strong>Axiom</strong>—an unalterable constant of baseline reality.</p>"},
+{h:"Containment Protocol",c:"<p>Direct interaction is prohibited. G.G.E. maintains a 2-kilometer automated exclusion fence around the formation disguised as a military radar range.</p>"}
+]},
+{id:"RICK — 008",slug:"RICK-008",name:"The Obsidian Hound",cls:"Hostile",sec:"Oaxaca Karst Caverns",dim:"275 cm L / 135 cm H (320 kg)",stat:"Contained (Omnidirectional Light Cell)",sum:"320 kg hairless quadrupedal predator with volcanic-glass dorsal ridges and 8 compound eyes; travels through shadows.",secs:[
+{h:"Physical Profile",c:"<p>Quadrupedal carnivore measuring <strong>275 cm</strong> in length, <strong>135 cm</strong> at the shoulder, and weighing <strong>320 kg</strong>. Hairless black hide exhibits razor-sharp silica ridges resembling obsidian along the spine. Features eight faceted eyes along the cheekbones and a jaw capable of opening to 140 degrees.</p>"},
+{h:"Anomalous Capabilities",c:"<p><strong>Umbral Translocation:</strong> RICK — 008 can submerge its physical mass into any cast shadow large enough to cover its paws, instantly emerging from another shadow within a 40-meter radius.</p>"},
+{h:"Discovery & Containment",c:"<p>Tracked through deep karst caves in Oaxaca, Mexico. Captured during a joint operation where <strong>RICK — 001</strong> cornered the entity while tactical teams deployed 360-degree magnesium flares. Kept inside a seamless spherical chamber lit by redundant shadowless LED arrays.</p>"}
+]},
+{id:"RICK — 009",slug:"RICK-009",name:"The Bone Cartographer",cls:"Vanguard",sec:"Nubian Desert Vault",dim:"228 cm / 68 kg",stat:"Active Ally / Protocol V-02",sum:"228 cm dolichocephalic humanoid with 6 cm keratin finger-styluses. Maps spatial anomalies and deciphers unknown scripts.",secs:[
+{h:"Physical Profile",c:"<p>Slender humanoid measuring <strong>228 cm</strong> in height with pronounced dolichocephaly (elongated cranium) and parchment-toned skin. All ten digits terminate in rigid, 6-centimeter horn styluses capable of etching stone and metal without wear.</p>"},
+{h:"Discovery & Vanguard Accord",c:"<p>Discovered sealed inside an unrecorded subterranean chamber in northern Sudan, where it had covered every wall in accurate star charts and subterranean maps of regions thousands of kilometers away. Unlike RICK — 001, RICK — 009 avoids physical combat but willingly translates archaic anomalous symbols and drafts precise 3D schematics of unstable spatial rifts for G.G.E. strike teams.</p>"},
+{h:"Operational Role",c:"<p>Assigned to Research Sector 1 under <strong>Protocol V-02</strong>. Works alongside <strong>RICK — 001</strong> during pre-expedition briefings to predict anomaly behavior.</p>"}
+]},
+{id:"RICK — 010",slug:"RICK-010",name:"The Inverted Choir",cls:"Axiom",sec:"Mariana Trench (Depth: 8,400 m)",dim:"18 m acoustic-gravitational sphere",stat:"Uncontained (Deep Hydrophone Array)",sum:"Intangible 18-meter deep-sea anomaly emitting global polyphonic resonance every lunar cycle.",secs:[
+{h:"Physical Profile",c:"<p>Non-corporeal acoustic and gravitational distortion field measuring <strong>18 meters</strong> in diameter, suspended permanently at a depth of <strong>8,400 meters</strong> within the Mariana Trench.</p>"},
+{h:"Anomalous Phenomenon",c:"<p>Exactly once every 29.5 days (aligned with the lunar apogee), RICK — 010 emits a complex polyphonic vocal resonance at frequencies physically incapable of propagating naturally through seawater. The signal is simultaneously detected by every seismograph on Earth. During the 4-minute broadcast, every contained anomaly in G.G.E. custody—including <strong>RICK — 001</strong> and <strong>RICK — 002</strong>—enters a state of complete catatonic stillness.</p>"},
+{h:"Axiom Classification Rationale",c:"<p>Submersible probes entering the 18-meter perimeter experience instantaneous gravitational inversion and structural implosion. Because the phenomenon cannot be silenced or approached, it is monitored passively via deep-sea hydrophones.</p>"}
+]}
+];
+
+function go(v){
+document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
+document.querySelectorAll('.n-btn').forEach(b=>b.classList.remove('active'));
+document.getElementById('v-'+v).classList.add('active');
+const nb=document.getElementById('n-'+v);if(nb)nb.classList.add('active');
+if(v==='archive')render(db);
+window.scrollTo(0,0);
+}
+
+function render(list){
+const tb=document.getElementById('tb');tb.innerHTML='';
+document.getElementById('cnt').textContent=list.length+' Records';
+list.forEach(x=>{
+const tr=document.createElement('tr');tr.className='row';tr.onclick=()=>openDoc(x.slug);
+tr.innerHTML=`<td class="rid">${x.id}</td><td><b>${x.name}</b><br><span style="font-size:12px;color:#64748b">${x.sum}</span></td><td><span class="bdg ${x.cls}">${x.cls}</span></td><td style="font-size:12.5px">${x.sec}</td>`;
+tb.appendChild(tr);
+});
+}
+
+function flt(c,b){
+document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+render(c==='ALL'?db:db.filter(x=>x.cls===c));
+}
+
+function openDoc(s){
+const x=db.find(i=>i.slug===s);if(!x)return;
+document.getElementById('dt').textContent=x.id+' — '+x.name;
+const b=document.getElementById('db');b.textContent=x.cls;b.className='bdg '+x.cls;
+document.getElementById('dm').innerHTML=`<div><b>Code</b>${x.id}</div><div><b>Class</b>${x.cls}</div><div><b>Sector</b>${x.sec}</div><div><b>Dimensions</b>${x.dim}</div><div><b>Status</b>${x.stat}</div>`;
+const bd=document.getElementById('dbd');bd.innerHTML='';
+x.secs.forEach(k=>{const d=document.createElement('div');d.className='d-sec';d.innerHTML=`<h4>${k.h}</h4>${k.c}`;bd.appendChild(d);});
+go('dossier');
+}
+
+function find(){
+const q=document.getElementById('q').value.trim().toLowerCase();go('archive');
+render(!q?db:db.filter(x=>(x.id+x.name+x.cls+x.sum+x.sec).toLowerCase().includes(q)));
+}
+
+async function send(e){
+e.preventDefault();const f=document.getElementById('af'),al=document.getElementById('al'),btn=document.getElementById('sbtn');
+const fd=new FormData(f),key=fd.get('access_key'),t=document.getElementById('stitle').value,c=document.getElementById('sclass').value,a=document.getElementById('sauth').value;
+btn.disabled=true;btn.textContent="TRANSMITTING...";
+if(!key||key==="YOUR_ACCESS_KEY_HERE"){
+setTimeout(()=>{al.style.display='block';al.innerHTML=`<b>[TRANSMISSION LOGGED — PENDING APPROVAL]</b><br>Draft <b>"${t}"</b> (${c}) by <b>${a}</b> queued for Command review.`;f.reset();btn.disabled=false;btn.textContent="Transmit Dossier for Approval";},500);
+return;
+}
+try{
+const r=await fetch("https://web3forms.com",{method:"POST",body:fd});const j=await r.json();
+if(j.success){al.style.display='block';al.innerHTML=`<b>[FILE TRANSMITTED TO COMMAND]</b><br>Draft <b>"${t}"</b> sent for approval.`;f.reset();}
+}catch(err){alert("Connection error");}finally{btn.disabled=false;btn.textContent="Transmit Dossier for Approval";}
+}
+render(db);
+</script>
+</body>
+</html>
