@@ -172,7 +172,7 @@ footer{max-width:1100px;margin:25px auto;padding:14px;border-top:1px solid #cbd5
 <div class="c-bd">
 <div class="note"><strong>MODERATION PROTOCOL:</strong> Submitted anomalies are transmitted directly to the Enclave Administrator for review and clearance approval before appearing in the public archive.</div>
 <form id="af" onsubmit="send(event)">
-<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HER">
 <input type="hidden" name="subject" value="New G.G.E. Anomaly Submission">
 <div class="fg"><label>Proposed Designation / Title *</label><input type="text" name="title" id="stitle" required placeholder="e.g., RICK — 003"></div>
 <div class="fg"><label>Risk Class *</label><select name="risk_class" id="sclass"><option value="Equable">Equable</option><option value="Latent">Latent</option><option value="Hostile">Hostile</option><option value="Axiom">Axiom</option><option value="Vanguard">Vanguard</option></select></div>
@@ -283,7 +283,7 @@ async function send(e){
 e.preventDefault();const f=document.getElementById('af'),al=document.getElementById('al'),btn=document.getElementById('sbtn');
 const fd=new FormData(f),key=fd.get('access_key'),t=document.getElementById('stitle').value,c=document.getElementById('sclass').value,a=document.getElementById('sauth').value;
 btn.disabled=true;btn.textContent="TRANSMITTING...";
-if(!key||key==="YOUR_ACCESS_KEY_HERE"){
+if(!key||key==="baaa0d3b-c8d1-4782-836d-0cd7e2cc9418""){
 setTimeout(()=>{al.style.display='block';al.innerHTML=`<b>[TRANSMISSION LOGGED — PENDING APPROVAL]</b><br>Draft <b>"${t}"</b> (${c}) by <b>${a}</b> queued for Command review.`;f.reset();btn.disabled=false;btn.textContent="Transmit Dossier for Approval";},500);
 return;
 }
