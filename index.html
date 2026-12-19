@@ -104,7 +104,6 @@ footer{max-width:1100px;margin:25px auto;padding:14px;border-top:1px solid #cbd5
 <button class="n-btn" id="n-submit" onclick="go('submit')">Submit Anomaly</button>
 </div></nav>
 </header>
-
 <div class="wrap">
 <div id="v-home" class="view active">
 <div class="card">
@@ -128,14 +127,14 @@ footer{max-width:1100px;margin:25px auto;padding:14px;border-top:1px solid #cbd5
 
 <div class="tiles">
 <button class="tile" onclick="go('classes')"><div class="t-ic">!</div><div class="t-in"><h3>Where to Start: Risk Classes</h3><p>Study the 5 G.G.E. classifications: Equable, Latent, Hostile, Axiom, Vanguard.</p></div></button>
-<button class="tile" onclick="go('archive')"><div class="t-ic">#</div><div class="t-in"><h3>RICK Anomaly Catalog</h3><p>Browse verified files (RICK — 001, RICK — 002) and containment logs.</p></div></button>
+<button class="tile" onclick="go('archive')"><div class="t-ic">#</div><div class="t-in"><h3>RICK Anomaly Catalog</h3><p>Browse verified files (RICK — 001 to RICK — 010) and containment logs.</p></div></button>
 <button class="tile" onclick="go('submit')"><div class="t-ic">+</div><div class="t-in"><h3>Submit New RICK Draft</h3><p>Propose a new entity for the G.G.E. archive (subject to Command approval).</p></div></button>
 </div>
 </div></div>
 
 <div id="v-archive" class="view">
 <div class="card">
-<div class="c-hd"><span>Verified Anomaly Database</span><span id="cnt" style="font-size:12px;color:#64748b">2 Records</span></div>
+<div class="c-hd"><span>Verified Anomaly Database</span><span id="cnt" style="font-size:12px;color:#64748b">10 Records</span></div>
 <div class="c-bd">
 <div class="flt">
 <button class="f-btn active" onclick="flt('ALL',this)">All</button>
@@ -172,9 +171,9 @@ footer{max-width:1100px;margin:25px auto;padding:14px;border-top:1px solid #cbd5
 <div class="c-bd">
 <div class="note"><strong>MODERATION PROTOCOL:</strong> Submitted anomalies are transmitted directly to the Enclave Administrator for review and clearance approval before appearing in the public archive.</div>
 <form id="af" onsubmit="send(event)">
-<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HER">
+<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
 <input type="hidden" name="subject" value="New G.G.E. Anomaly Submission">
-<div class="fg"><label>Proposed Designation / Title *</label><input type="text" name="title" id="stitle" required placeholder="e.g., RICK — 003"></div>
+<div class="fg"><label>Proposed Designation / Title *</label><input type="text" name="title" id="stitle" required placeholder="e.g., RICK — 011"></div>
 <div class="fg"><label>Risk Class *</label><select name="risk_class" id="sclass"><option value="Equable">Equable</option><option value="Latent">Latent</option><option value="Hostile">Hostile</option><option value="Axiom">Axiom</option><option value="Vanguard">Vanguard</option></select></div>
 <div class="fg"><label>Physical Profile &amp; Discovery *</label><textarea name="profile" id="sprofile" required placeholder="Height, appearance, origin sector..."></textarea></div>
 <div class="fg"><label>Anomalous Traits &amp; Containment *</label><textarea name="traits" id="straits" required placeholder="Abilities, triggers, containment..."></textarea></div>
@@ -186,7 +185,6 @@ footer{max-width:1100px;margin:25px auto;padding:14px;border-top:1px solid #cbd5
 </div>
 
 <footer><strong>GORY GAMBLE ENCLAVE (G.G.E.)</strong> &bull; Classified Anomaly Archive</footer>
-
 <script>
 const db=[
 {id:"RICK — 001",slug:"RICK-001",name:"The Taiga Vanguard",cls:"Vanguard",sec:"Siberian Taiga",dim:"339 cm",stat:"Active Ally / Protocol V-01",sum:"339 cm aubergine-skinned humanoid covered in primate-like fur. First anomaly documented by G.G.E.",secs:[
@@ -198,9 +196,10 @@ const db=[
 {h:"Physical Profile",c:"<p>Emaciated humanoid measuring <strong>180–190 cm</strong> in height, with pale skin and disproportionately elongated arms (span: <strong>251 cm</strong>). Radiocarbon analysis estimates its biological age at <strong>2,500–3,000 years</strong>.</p>"},
 {h:"Anomalous Capabilities",c:"<ul><li><strong>Extreme Kinetic Output:</strong> Overpowers apex predators (deer, elk, wolves, lone brown/grizzly bears) and sprints up to <strong>120 km/h</strong>.</li><li><strong>Acoustic Mimicry:</strong> Replicates distress calls of local fauna and fragmented human vocalizations from centuries past to lure prey.</li><li><strong>Cryptobiotic Dormancy:</strong> Lowers body temperature to match surroundings, becoming invisible to thermal imaging and resembling calcified wood.</li></ul>"},
 {h:"Discovery & Containment",c:"<p>Discovered during a joint G.G.E. expedition in the <strong>Cascade Range</strong> after <strong>RICK — 001</strong> detected localized spatial disturbance. Contained by baiting RICK — 002 with a live grizzly bear inside a canyon trap, where <strong>RICK — 001</strong> physically blocked the exit while operatives sealed the entity inside a <strong>3-ton reinforced steel cage</strong>.</p>"}
-]},{id:"RICK — 003",slug:"RICK-003",name:"The Bog Arbiter",cls:"Latent",sec:"Polesie Marshes",dim:"244 cm / 61 kg",stat:"Contained (Acoustic Cell 03)",sum:"244 cm emaciated humanoid with a single 9 cm central ocular organ. Attacks only when vocal deception is detected.",secs:[
+]},
+{id:"RICK — 003",slug:"RICK-003",name:"The Bog Arbiter",cls:"Latent",sec:"Polesie Marshes",dim:"244 cm / 61 kg",stat:"Contained (Acoustic Cell 03)",sum:"244 cm emaciated humanoid with a single 9 cm central ocular organ. Attacks only when vocal deception is detected.",secs:[
 {h:"Physical Profile",c:"<p>Severely emaciated humanoid measuring <strong>244 cm</strong> in height and weighing only <strong>61 kg</strong>. Skin texture resembles waterlogged peat. Facial structure lacks nasal cavities and standard eye sockets, featuring a single hypertrophied ocular organ (diameter: <strong>9 cm</strong>) centered on the forehead and six-fingered hands.</p>"},
-{h:"Trigger & Behavioral Traits",c:"<ul><li><strong>Deception Trigger:</strong> RICK — 003 remains completely motionless and non-hostile unless a human within a 15-meter radius utters a deliberate falsehood.</li><li><strong>Vocal Extraction:</strong> Upon detecting micro-tremors in vocal cords and elevated heart rate associated with lying, the entity elongates its cervical vertebrae by up to 80 cm and surgically removes the subject's larynx.</li></ul>"},
+{h:"Trigger & Behavioral Traits",c:"<ul><li><strong>Deception Trigger:</strong> RICK — 003 remains completely motionless and non-hostile unless a human within a 15-meter radius utters a deliberate falsehood.</li><li><strong>Vocal Extraction:</strong> Upon detecting micro-tremors in vocal cords and elevated heart rate associated with lying, the entity elongates its cervical vertebrae by up to 80 cm and surgically removes the subject larynx.</li></ul>"},
 {h:"Discovery & Containment",c:"<p>Recovered in 2001 from an isolated peat bog in Polesie after local villagers vanished following land disputes. Contained inside an acoustically insulated chamber; all personnel entering the sector must communicate strictly via pre-verified written cards.</p>"}
 ]},
 {id:"RICK — 004",slug:"RICK-004",name:"The Brass Bull of Ur",cls:"Hostile",sec:"Southern Iraq Sub-Strata",dim:"310 cm H / 480 cm L (6.4 t)",stat:"Contained (Cryo-Vault B)",sum:"6.4-ton biomechanical bull composed of oxidized copper, basalt, and calcified bone with an internal 1,100°C thermal core.",secs:[
@@ -283,7 +282,7 @@ async function send(e){
 e.preventDefault();const f=document.getElementById('af'),al=document.getElementById('al'),btn=document.getElementById('sbtn');
 const fd=new FormData(f),key=fd.get('access_key'),t=document.getElementById('stitle').value,c=document.getElementById('sclass').value,a=document.getElementById('sauth').value;
 btn.disabled=true;btn.textContent="TRANSMITTING...";
-if(!key||key==="baaa0d3b-c8d1-4782-836d-0cd7e2cc9418""){
+if(!key||key==="YOUR_ACCESS_KEY_HERE"){
 setTimeout(()=>{al.style.display='block';al.innerHTML=`<b>[TRANSMISSION LOGGED — PENDING APPROVAL]</b><br>Draft <b>"${t}"</b> (${c}) by <b>${a}</b> queued for Command review.`;f.reset();btn.disabled=false;btn.textContent="Transmit Dossier for Approval";},500);
 return;
 }
